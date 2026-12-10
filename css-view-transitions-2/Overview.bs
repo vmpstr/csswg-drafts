@@ -2656,6 +2656,16 @@ It has the following [=struct/items=]:
 			and has a [=node document=] equal to |document|,
 			in [paint order](https://drafts.csswg.org/css2/#painting-order):
 
+			1. If |element| or any of its [=flat tree=] ancestors has a [=used value=] of ''content-visibility: auto'',
+				its [=proximity to the viewport=] is not determined,
+				and it is not [=relevant to the user=],
+				then determine its [=proximity to the viewport=]
+				and update whether it is [=relevant to the user=].
+
+				Note: This ensures elements with ''content-visibility: auto'' in a newly revealed cross-document view transition
+				or added during the [=ViewTransition/update callback=] have their initial [=proximity to the viewport=] computed
+				before checking whether they [=skips its contents|skip their contents=].
+
 			1. If any [=flat tree=] ancestor of this |element| [=skips its contents=], then [=continue=].
 
 			1. Let |transitionName| be |element|'s [=document-scoped view transition name=].
