@@ -3253,6 +3253,27 @@ To <dfn>adjust nested view transition group transform</dfn> given a |transform| 
 		Note: this is called from the HTML spec.
 	</div>
 
+## Disconnecting a view transition root element ## {#disconnecting-root-element}
+
+	<div algorithm="disconnecting a view transition root element">
+		When an {{Element}} |element| becomes no longer [=/connected=]:
+
+		1. Let |document| be |element|'s [=node document=].
+
+		1. Let |transition| be |element|'s [=element/active view transition=].
+
+		1. If |transition| is null and |document|'s [=document/active view transition=] is not null
+			and its [=ViewTransition/root element=] is |element|,
+			then set |transition| to |document|'s [=document/active view transition=].
+
+		1. If |transition| is not null,
+			then synchronously [=skip the view transition=] for |transition|
+			with an "{{InvalidStateError}}" {{DOMException}} in |document|'s [=relevant Realm=].
+
+		Issue: The exact timing of settling the transition's promises when skipping synchronously on disconnection is TBD.
+		See <a href="https://github.com/w3c/csswg-drafts/issues/12149">issue 12149</a>.
+	</div>
+
 ## [=Capture the image=] ## {#capture-the-image-algorithm}
 
 	<div algorithm>
