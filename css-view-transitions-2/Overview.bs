@@ -1311,6 +1311,8 @@ and by applying ''view-transition-group'' to the internal element referencing th
 
 	The <dfn>::view-transition</dfn> [=pseudo-element=]
 	is a [=fully styleable pseudo-element=] that is also a [=pseudo-element root=].
+	In [=tree order=], the ''::view-transition'' [=pseudo-element=] is the last child of its [=originating element=],
+	ordered after all other children and [=pseudo-elements=] (including ''::after'').
 	If its [=originating element=] is the document's [=document element=],
 	its [=containing block=] is the [=snapshot containing block=].
 
