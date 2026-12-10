@@ -3404,7 +3404,11 @@ steps:
   set <var>decls</var> to a list of all longhand properties that are
   <a lt="supported CSS property">supported CSS properties</a>, in lexicographical order,
   with the value being the <a>resolved value</a> computed for <var>obj</var>
-  using the style rules associated with <var>doc</var>. Additionally, append to
+  using the style rules associated with <var>doc</var>.
+  If <var>obj</var> is a [=pseudo-element=] that does not currently exist,
+  it inherits from its [=ultimate originating element=] (<var>elt</var>)
+  for the purposes of computing these values.
+  Additionally, append to
   <var>decls</var> all the <a>custom properties</a> whose <a>computed value</a>
   for <var>obj</var> is not the <a>guaranteed-invalid value</a>.
 

@@ -1191,6 +1191,8 @@ and by applying ''view-transition-group'' to the internal element referencing th
 
 	When a [=pseudo-element=] [=tree/participates=] in a [=pseudo-element tree=],
 	its [=originating pseudo-element=] is its [=tree/parent=].
+	If a [=pseudo-element=] does not exist (for example, when no [=view transition=] is active or a particular [=view transition pseudo-element=] is not generated),
+	it inherits from its [=ultimate originating element=] when querying its computed style (see {{Window/getComputedStyle()}}).
 
 	If a [=tree/descendant=] |pseudo| of a [=pseudo-element root=] has no other [=tree/siblings=],
 	then '':only-child'' matches that |pseudo|.
