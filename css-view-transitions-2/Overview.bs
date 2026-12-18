@@ -1192,14 +1192,15 @@ The pseudo-element tree for this would be as follows:
 ```
 	::view-transition
 	├─ ::view-transition-group(container)
-	│  ├─ ::view-transition-group-children(container)
-	│  │  ├─ ::view-transition-group(article)
-	│  │  │  ├─ ::view-transition-old(article)
-	│  │  │  └─ ::view-transition-new(article)
-	│  │  └─ ...other nested groups...
-	│  └─ ::view-transition-image-pair(container)
-	│     ├─ ::view-transition-old(container)
-	│     └─ ::view-transition-new(container)
+	│  ├─ ::view-transition-image-pair(container)
+	│  │  ├─ ::view-transition-old(container)
+	│  │  └─ ::view-transition-new(container)
+	│  └─ ::view-transition-group-children(container)
+	│     ├─ ::view-transition-group(article)
+	│     │  └─ ::view-transition-image-pair(article)
+	│     │     ├─ ::view-transition-old(article)
+	│     │     └─ ::view-transition-new(article)
+	│     └─ ...other nested groups...
 	└─ …other groups…
 ```
 
@@ -1351,11 +1352,11 @@ and by applying ''view-transition-group'' to the internal element referencing th
 		```
 		::view-transition
 		├─ ::view-transition-group(name)
-		│  ├─ ::view-transition-group-children(name)
-		│  │  └─ …groups nested under 'name'…
-		│  └─ ::view-transition-image-pair(name)
-		│     ├─ ::view-transition-old(name)
-		│     └─ ::view-transition-new(name)
+		│  ├─ ::view-transition-image-pair(name)
+		│  │  ├─ ::view-transition-old(name)
+		│  │  └─ ::view-transition-new(name)
+		│  └─ ::view-transition-group-children(name)
+		│     └─ …groups nested under 'name'…
 		└─ …other groups…
 		```
 
@@ -1502,6 +1503,8 @@ and by applying ''view-transition-group'' to the internal element referencing th
 	The <dfn>::view-transition-group-children()</dfn> [=pseudo-element=]
 	is created when mandated by the ''view-transition-group'' property
 	on either the element itself or on its contained element.
+	This pseudo-element is a [=tree/child=] of the corresponding ''::view-transition-group()'' pseudo-element,
+	following ''::view-transition-image-pair()'' in [=tree order=].
 	It serves as a container for descendant ''view-transition-group()'' pseudo-elements.
 	By default, it is sized to the same size as the corresponding ''view-transition-group()'' pseudo element.
 	By default, it has a transparent border that matches the 'border-width', 'border-radius', and 'corner-shape' of the element that caused this structure to be created.
@@ -3936,7 +3939,6 @@ Changes from <a href="https://www.w3.org/TR/2024/WD-css-view-transitions-2-20241
 * Apply [=size containment=] with captured inner size during [=scoped view transition=] capture and callback (<a href="https://github.com/w3c/csswg-drafts/issues/13428">#13428</a>).
 * Define when an element [=qualifies to be a view transition scope=] (<a href="https://github.com/w3c/csswg-drafts/issues/14416">#14416</a>).
 * Add {{StartViewTransitionOptions/shadowRoots}} to {{StartViewTransitionOptions}} (<a href="https://github.com/w3c/csswg-drafts/issues/12953">#12953</a>).
-* Fix ordering of ''::view-transition-group-children()'' before ''::view-transition-image-pair()'' (<a href="https://github.com/w3c/csswg-drafts/pull/14985">PR #14985</a>).
 * Reference scoped element's {{Element/activeViewTransition}} across transition algorithms (<a href="https://github.com/w3c/csswg-drafts/pull/14418">PR #14418</a>).
 * Clarify {{ViewTransition/waitUntil()}} promise counting on {{ViewTransition}} (<a href="https://github.com/w3c/csswg-drafts/pull/14420">PR #14420</a>).
 * Make view transition pseudo-elements [=fully styleable pseudo-elements=] (<a href="https://github.com/w3c/csswg-drafts/pull/14132">PR #14132</a>).
